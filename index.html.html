@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Булічки ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.active { display: flex; }
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: white;
+  margin: 10px;
+}
+
+button:hover { background: #ff1e4d; }
+
+img {
+  max-width: 280px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  margin: 15px;
+}
+
+#noBtn {
+  position: absolute;
+}
+
+.envelope {
+  width: 200px;
+  height: 130px;
+  background: #ff4d6d;
+  position: relative;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: -65px;
+  left: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 65px solid #ff4d6d;
+}
+
+.hearts {
+  font-size: 30px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- МУЗИКА (поклади файл those-eyes.mp3 поруч) -->
+<audio id="music" loop>
+  <source src="those-eyes.mp3" type="audio/mpeg">
+</audio>
+
+<!-- СТАРТ -->
+<div id="start" class="screen active">
+  <button onclick="startSite()">Увімкнути музику і почати ❤️</button>
+</div>
+
+<!-- ПИТАННЯ -->
+<div id="question" class="screen">
+  <h1>Булька, ти будеш моєю валентинкою? ❤️</h1>
+  <img src="cat.jpg" alt="Котик">
+  <div>
+    <button onclick="yesAnswer()">Так 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">Ні 😢</button>
+  </div>
+</div>
+
+<!-- СЛАЙДШОУ -->
+<div id="slideshow" class="screen">
+  <img id="slideImg" src="photo1.jpg">
+</div>
+
+<!-- КОНВЕРТ -->
+<div id="envelopeScreen" class="screen">
+  <div class="envelope" onclick="openEnvelope()"></div>
+  <p>Натисни щоб відкрити 💌</p>
+</div>
+
+<!-- ФОТО -->
+<div id="photoScreen" class="screen">
+  <img src="final_photo.jpg">
+  <button onclick="loveScreen()">Я тебе дуже люблю, булька ❤️</button>
+</div>
+
+<!-- ФІНАЛ -->
+<div id="finalScreen" class="screen">
+  <h2>
+Булічка, я дуже радий шо ти погодилась і я дуже радий шо колись тебе зустрів і зараз ми зустрічаємо це свято разом.<br><br>
+Я безмежно щасливий і готовий дарувати для тебе кожен свій день, всього себе, свій час і взагалі все шо маю, тобі.<br><br>
+Ти моя маленька булічка ❤️❤️❤️
+  </h2>
+  <div class="hearts">❤️❤️❤️❤️❤️</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startSite(){
+  const music = document.getElementById('music');
+  music.play().catch(()=>alert('Додай файл those-eyes.mp3 в папку з сайтом'));
+  show('question');
+}
+
+function moveNo(){
+  const btn=document.getElementById('noBtn');
+  btn.style.top=Math.random()*(window.innerHeight-50)+'px';
+  btn.style.left=Math.random()*(window.innerWidth-100)+'px';
+}
+
+function yesAnswer(){
+  show('slideshow');
+  startSlideshow();
+}
+
+const photos=['photo1.jpg','photo2.jpg','photo3.jpg'];
+let i=0;
+
+function startSlideshow(){
+  const img=document.getElementById('slideImg');
+  const int=setInterval(()=>{
+    i++;
+    if(i>=photos.length){
+      clearInterval(int);
+      show('envelopeScreen');
+    }else{
+      img.src=photos[i];
+    }
+  },2000);
+}
+
+function openEnvelope(){ show('photoScreen'); }
+function loveScreen(){ show('finalScreen'); }
+</script>
+
+</body>
+</html>
